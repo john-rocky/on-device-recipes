@@ -14,9 +14,8 @@ conversion, parity against eager PyTorch, and the LiteRT `CompiledModel` GPU ran
 The scripts import `model.py` (`TinyHybridNet`) from the same directory. That file is the one published in
 [apple-silicon-llm-bench/results/android/tinyhybridnet-three-runtimes/model.py](https://github.com/john-rocky/apple-silicon-llm-bench/blob/main/results/android/tinyhybridnet-three-runtimes/model.py)
 (sha256 `6f71090bba653f4d0559c4d926487d9d42e77c2101bd703586ed6b6f58bc9d25`); copy it next to the scripts to rerun.
-`tasks/assets/T06/model.py` in the record is its path in the private harness the runs came from.
 
-The Android-side rows in the record are from that harness's earlier emulator runs. A controlled run of the same
+The Android-side rows in the record are from earlier emulator runs. A controlled run of the same
 model on a Galaxy S26 and the same emulator image, one process per device, is published separately:
 [tinyhybridnet-three-runtimes.md](https://github.com/john-rocky/apple-silicon-llm-bench/blob/main/results/android/tinyhybridnet-three-runtimes.md).
 

@@ -1,10 +1,10 @@
 # One PyTorch model, three Android converters: litert-torch, ExecuTorch, ONNX Runtime (measured 2026-09-05)
 
-Model: `tasks/assets/T06/model.py` `TinyHybridNet` — conv stem (3 conv + BatchNorm + GELU) → 784 tokens → one `nn.MultiheadAttention` encoder block → mean pool → linear head. Input `1×3×224×224`, 10 logits. Weights: `torch.manual_seed(0)` plus randomised BatchNorm statistics and positional embedding (the same recipe as the probe's T06 ExecuTorch run), saved once and loaded by every route.
+Model: `model.py` `TinyHybridNet` — conv stem (3 conv + BatchNorm + GELU) → 784 tokens → one `nn.MultiheadAttention` encoder block → mean pool → linear head. Input `1×3×224×224`, 10 logits. Weights: `torch.manual_seed(0)` plus randomised BatchNorm statistics and positional embedding, saved once and loaded by every route.
 
-Machine: Apple M4 Max, macOS 27.0 (26A5416b). Python 3.12.13 and 3.14.6 (Homebrew), fresh venvs at `/private/tmp/odp-b3/venv312` and `venv314`. torch 2.13.0 in both.
+Machine: Apple M4 Max, macOS 27.0 (26A5416b). Python 3.12.13 and 3.14.6 (Homebrew), fresh venvs. torch 2.13.0 in both.
 
-Parity protocol (same as the probe's T06 ExecuTorch run): golden input + 8 random inputs at scales 1.0 / 3.0 / 0.1, `atol 1e-4`, `rtol 1e-3`, argmax must match. Reference = eager PyTorch fp32 on the same weights.
+Parity protocol: golden input + 8 random inputs at scales 1.0 / 3.0 / 0.1, `atol 1e-4`, `rtol 1e-3`, argmax must match. Reference = eager PyTorch fp32 on the same weights.
 
 Scripts: `b3_routes.py` (three routes), `b3_attn4d.py` (4-D attention rewrite for the GPU delegate). Structured copy of every number: `b3-pytorch-android-three-routes.json`.
 
@@ -19,8 +19,8 @@ Scripts: `b3_routes.py` (three routes), `b3_attn4d.py` (4-D attention rewrite fo
 Notes per route:
 
 - litert-torch: `torch.export` → FX passes → `litert_converter.exported_programs_to_flatbuffer` (MLIR). No ONNX, no TensorFlow graph. The flatbuffer contains builtin ops only (`CONV_2D` ×3, `FULLY_CONNECTED` ×5, `BATCH_MATMUL` ×2, `SOFTMAX`, `GELU` ×4, `TRANSPOSE` ×9, `RESHAPE` ×21, LayerNorm as `MEAN`/`SQUARED_DIFFERENCE`/`RSQRT`/`MUL`/`SUB`/`ADD`, `PAD` ×3, `SLICE` ×3, `SUM`); no Flex, no custom ops. `pip install ai-edge-litert litert-torch` pulled torch 2.13.0, jax 0.11.1, transformers 5.16.1 and `litert-converter` 0.4.0 (native wheel, cp310–cp314); no TensorFlow. venv size 2.0 GB, 93 packages.
-- ExecuTorch: 9 XNNPACK delegate calls. Not delegated in 1.4.1: `native_layer_norm` ×3 and the `nn.MultiheadAttention` mask glue (`eq`/`logical_not`/`any`/`where`, `select`/`expand`/`mul.Scalar`) — the same set the probe's T06 run reported for 1.4.0.
-- ONNX: eval-mode `nn.MultiheadAttention` takes a fused fast path (`aten::_native_multi_head_attention`) that the TorchScript exporter does not support; `torch.backends.mha.set_fastpath_enabled(False)` before export avoids it (found by the probe's T06 Codex run).
+- ExecuTorch: 9 XNNPACK delegate calls. Not delegated in 1.4.1: `native_layer_norm` ×3 and the `nn.MultiheadAttention` mask glue (`eq`/`logical_not`/`any`/`where`, `select`/`expand`/`mul.Scalar`) — the same set an earlier run reported for 1.4.0.
+- ONNX: eval-mode `nn.MultiheadAttention` takes a fused fast path (`aten::_native_multi_head_attention`) that the TorchScript exporter does not support; `torch.backends.mha.set_fastpath_enabled(False)` before export avoids it.
 
 ## litert `.tflite` on the LiteRT `CompiledModel` GPU (macOS Metal backend, ai-edge-litert 2.2.0 Python API)
 
@@ -35,7 +35,7 @@ The rank rule is the same one the LiteRT-Models conversion guide documents for t
 
 Mac latencies are each stack's Python runtime on the M4 Max with default threads; they are not Android numbers and are not compared across rows.
 
-## Android side (from the probe's T06 runs, 2026-09-04)
+## Android side (earlier emulator runs, 2026-09-04)
 
 Three independent implementations of the same task on the same emulator image (Pixel, API 36, arm64-v8a), by three different coding agents, no shared harness. Timings are what each run reported; they are not a controlled comparison.
 

@@ -79,7 +79,7 @@ adb push Qwen2.5-1.5B-Instruct_multi-prefill-seq_q8_ekv4096.litertlm \
 The provisioner uses that copy in place when its size matches. Do not `adb shell mkdir` a
 subdirectory for it: a directory created by the shell under `Android/data` belongs to the shell
 user, the app cannot enter it, and the provisioner then falls back to the download without saying
-so (that is how one of today's runs ended up downloading next to a pushed copy). Never bundle the
+so. Never bundle the
 file into the APK and never commit it.
 
 ## 4. Use it

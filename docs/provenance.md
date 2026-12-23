@@ -44,22 +44,6 @@ The last section of the file, `## Provenance`, with the five lines verbatim. Onl
 
 A `## Provenance` section after the "How to run" or "Add to your app" section and before the license section. The card's YAML front matter keeps `base_model`, `license`, `pipeline_tag` and `library_name`; the provenance block is Markdown, not YAML, so it renders and gets quoted as-is. On a card in an organization you do not own (litert-community), the line still names the handle; the organization is the publisher, the handle is who converted and verified.
 
-### Pull request to a model author's README or an official sample list
-
-The PR body keeps its one-line form: the line being added, the evidence that it works, and who fixes it if it breaks. The five items fold into that body as bullets; they are not pasted as a block, because the maintainer reads a request, not a record.
-
-```markdown
-Thanks for the Implementations list. This adds one line to it for an Android build of <model>:
-the <weights> converted to LiteRT (.tflite) and running on the phone GPU through the LiteRT
-CompiledModel API, with a Kotlin sample.
-
-- Pixel 8a: <n> ms per frame, <k>/<k> ops on the GPU, measured <YYYY-MM-DD> (report: <url>).
-- Output matches PyTorch at <parity> on <inputs>.
-- Recipe and conversion script: <recipe url>, at <repo>@<sha>. If it breaks on a newer runtime, file it at <issues url> and I will fix it.
-
-Happy to shorten the line or drop it if you would rather keep the list to official implementations. Thanks again.
-```
-
 ### Question pages (this site)
 
 The last section, `## Provenance`, with the five lines, followed by one sentence saying that the page is the canonical text and that article copies are snapshots.

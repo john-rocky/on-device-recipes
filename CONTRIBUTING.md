@@ -39,7 +39,7 @@ Rules that keep the pages honest ([AGENTS.md](AGENTS.md) has the full list):
 ## How this repository is kept honest
 
 - **One source of truth per recipe.** The INTEGRATION guide and its `recipe.json` live in the repository that ships the code: LiteRT-Models for Recipe 1, this repository for Recipe 2, swift-litert-lm for Recipe 3. `recipes.json` mirrors them, and CI (`tools/check_drift.py`) fails when a mirrored entry differs from its source.
-- **Generated, not retyped.** The recipe tables, the bundle list, the per-recipe facts on the pages and the `llms.txt` lines sit between `gen:` markers and are written by `tools/render.py` from `recipes.json`; CI fails when they drift. The same generator writes, per recipe, the addendum for the model author's card and the lines for LiteRT-side lists, so every surface quotes the same numbers.
+- **Generated, not retyped.** The recipe tables, the bundle list, the per-recipe facts on the pages and the `llms.txt` lines sit between `gen:` markers and are written by `tools/render.py` from `recipes.json`; CI fails when they drift. The same generator writes, per recipe, the addendum for the model author's card and the lines for LiteRT lists, so each of them quotes the same numbers.
 - **Canonical text.** The pages under `docs/` are the canonical version of each answer. Article copies (dev.to, Zenn, Medium) are snapshots that link back here and are not edited after publishing; corrections land in `docs/` first.
 - **Numbers.** Every number comes from a dated run on a named device, with the report linked. No estimates, and no "best".
 - **Neutral.** Each page says when another runtime is the better choice.

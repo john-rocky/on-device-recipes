@@ -131,7 +131,7 @@ The rank rule is the same one the Android GPU delegate enforces, so the rewrite 
 
 ## Measured on Android (emulator, from three independent implementations)
 
-These rows come from three separate implementations of the same task on the same emulator image (Pixel, API 36, arm64-v8a), written by three different coding agents in a separate experiment. They share the emulator but not a harness, so the timings are what each run reported, not a controlled comparison.
+These rows come from three separate implementations of the same task on the same emulator image (Pixel, API 36, arm64-v8a), written by three different coding agents. They share the emulator but not a harness, so the timings are what each run reported, not a controlled comparison.
 
 | Route | Android dependency | Accelerator | On-device parity vs PyTorch | Latency reported | Notes |
 |---|---|---|---|---:|---|
@@ -194,7 +194,6 @@ TensorFlow Lite's own converter (`tf.lite.TFLiteConverter`) still exists for Ten
 - ExecuTorch Android: https://docs.pytorch.org/executorch/stable/using-executorch-android.html
 - ONNX Runtime Android: https://onnxruntime.ai/docs/get-started/with-java.html
 - Vision models converted with litert-torch for `CompiledModel` GPU, with a conversion guide that lists the GPU op rules and the attention rewrites: https://github.com/john-rocky/LiteRT-Models
-<!-- TODO: add the LiteRT vs TensorFlow Lite article here once it is published. -->
 
 ## Provenance
 
